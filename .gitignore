@@ -1,0 +1,5 @@
+build/
+.claude/
+MiniPreview.ini
+*.exe
+*.o

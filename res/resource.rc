@@ -1,0 +1,4 @@
+#include <windows.h>
+
+// Application icon — used by Explorer for the .exe file itself
+MAINICON ICON "app.ico"
