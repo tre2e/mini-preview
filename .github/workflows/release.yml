@@ -28,6 +28,7 @@ jobs:
             -ldwmapi -luser32 -lgdi32 -lshell32 -lcomctl32 -static
 
       - name: Create Release
+        shell: bash
         run: |
           gh release create ${{ github.ref_name }} build/MiniPreview.exe \
             --title "${{ github.ref_name }}" \
