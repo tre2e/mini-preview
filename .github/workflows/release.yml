@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc
+
+      - name: Build
+        shell: msys2 {0}
+        run: |
+          mkdir -p build
+          windres res/resource.rc -o build/resource.o
+          g++ -std=c++20 -O2 -mwindows -o build/MiniPreview.exe src/main.cpp build/resource.o \
+            -ldwmapi -luser32 -lgdi32 -lshell32 -lcomctl32 -static
+
+      - name: Create Release
+        run: |
+          gh release create ${{ github.ref_name }} build/MiniPreview.exe \
+            --title "${{ github.ref_name }}" \
+            --generate-notes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
